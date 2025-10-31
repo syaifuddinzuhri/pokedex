@@ -82,6 +82,12 @@
               >
                 {{ a }}
               </li>
+              <li
+                v-if="extraAbilitiesCount > 0"
+                class="bg-gray-800 px-3 py-1 rounded-lg text-sm text-italic"
+              >
+                +{{ extraAbilitiesCount }} more
+              </li>
             </ul>
           </div>
 
@@ -121,16 +127,19 @@ const props = defineProps({
   }
 });
 
-console.log(props.pokemon)
+console.log(props.pokemon);
 
 const { getTypeColor } = usePokemonTypeColors();
 
 const limitedAbilities = computed(
   () => props.pokemon.abilities?.slice(0, 3) ?? []
 );
-const limitedMoves = computed(
-  () => props.pokemon.moves?.slice(0, 10) ?? []
+
+const extraAbilitiesCount = computed(() =>
+  Math.max((props.pokemon.abilities?.length || 0) - 3, 0)
 );
+
+const limitedMoves = computed(() => props.pokemon.moves?.slice(0, 10) ?? []);
 </script>
 
 <style scoped>
