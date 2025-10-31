@@ -1,7 +1,7 @@
 <template>
   <article
     @click="openModal()"
-    class="relative cursor-pointer group rounded-2xl shadow-md p-5 flex flex-col items-center text-center transition-transform duration-300 hover:-translate-y-1 hover:shadow-lg border-2"
+    class="relative cursor-pointer group rounded-2xl shadow-md p-5 flex flex-col items-center text-center transition-transform duration-300 hover:-translate-y-1 border-2 hover:shadow-[0_0_25px_rgba(255,255,255,0.1)]"
     :class="getTypeColor(types[0], 'border')"
   >
     <PokemonBadge

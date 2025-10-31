@@ -5,7 +5,7 @@
       @click.self="$emit('close')"
     >
       <div
-        class="bg-gray-900 border border-gray-700 rounded-2xl py-12 px-10 w-[90%] max-w-3xl relative text-white flex flex-col md:flex-row items-center gap-6"
+        class="bg-gray-900 border border-gray-700 rounded-2xl py-12 px-10 w-[90%] max-w-3xl relative text-white flex flex-col md:flex-row items-center gap-6 shadow-[0_0_25px_rgba(255,255,255,0.1)]"
       >
         <button
           @click="$emit('close')"
