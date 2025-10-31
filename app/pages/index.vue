@@ -52,6 +52,7 @@ import PokemonCard from "~/componentes/PokemonCard.vue";
 import PokemonModal from "~/componentes/PokemonModal.vue";
 import PokemonPagination from "~/componentes/PokemonPagination.vue";
 import usePokemonModal from "~/composables/usePokemonModal";
+import { MAX_POKEMONS } from "~/constans/pokemons";
 
 const pokemons = ref([]);
 const loading = ref(true);
@@ -59,11 +60,9 @@ const error = ref(null);
 
 const currentPage = ref(1);
 const perPage = 10;
-const totalPokemons = 151;
+const totalPages = computed(() => Math.ceil(MAX_POKEMONS / perPage));
 
-const totalPages = computed(() => Math.ceil(totalPokemons / perPage));
-
-const { isOpen, selectedPokemon, openModal, close } = usePokemonModal();
+const { isOpen, selectedPokemon, close } = usePokemonModal();
 
 const cache = new Map();
 
@@ -78,41 +77,12 @@ async function fetchPokemons(page = 1) {
       return;
     }
 
-    const offset = (page - 1) * perPage;
+    const results = await $fetch("/api/pokemons", {
+      params: { page, perPage }
+    });
 
-    if (offset >= totalPokemons) return;
-
-    const response = await fetch(
-      `https://pokeapi.co/api/v2/pokemon?limit=${perPage}&offset=${offset}`
-    );
-    const data = await response.json();
-
-    const results = data.results.slice(
-      0,
-      Math.min(perPage, totalPokemons - offset)
-    );
-
-    const detailed = await Promise.all(
-      results.map(async (p) => {
-        const res = await fetch(p.url);
-        const d = await res.json();
-        return {
-          id: d.id,
-          name: d.name.charAt(0).toUpperCase() + d.name.slice(1),
-          image:
-            d.sprites.other["dream_world"].front_default ||
-            d.sprites.other["official-artwork"].front_default,
-          types: d.types.map((t) => t.type.name),
-          weight: d.weight,
-          height: d.height,
-          abilities: d.abilities.map((t) => t.ability.name),
-          moves: d.moves.map((t) => t.move.name)
-        };
-      })
-    );
-
-    pokemons.value = detailed;
-    cache.set(page, detailed);
+    pokemons.value = results.pokemons;
+    cache.set(page, results.pokemons);
   } catch (err) {
     error.value = "Failed to fetch";
   } finally {
@@ -128,7 +98,9 @@ function handlePageChange(page) {
   }
 }
 
-onMounted(() => fetchPokemons(currentPage.value));
+onMounted(() => {
+  fetchPokemons(currentPage.value);
+});
 </script>
 
 <style scoped>
