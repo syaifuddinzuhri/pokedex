@@ -1,0 +1,14 @@
+// https://nuxt.com/docs/api/configuration/nuxt-config
+export default defineNuxtConfig({
+  compatibilityDate: '2025-07-15',
+  devtools: { enabled: true },
+  modules: ['@nuxtjs/tailwindcss'],
+  app: {
+    head: {
+      title: "Pokedex - ZuhriDev",
+      meta: [
+        { name: "description", content: "Explore Pokémons with stats, types, and details. Built by ZuhriDev." },
+      ],
+    },
+  },
+})
